@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAGHAV LIBRARY | राघव लाइब्रेरी — Kota's Premier Study Sanctuary</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & Alex Brush -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#131A18',     // Deep Forest-Slate
+            charcoal: '#2F3A36',     // Slate ink for readable body text
+            alabaster: '#FAF8F3',    // Warm Ivory-Sand
+            parchment: '#F1ECE1',    // Soft linen surface
+            gold: '#B48228',         // Burnished Brass
+            'gold-light': '#DFBA69', // Warm champagne gold
+            emeraldLive: '#144E46',  // Classic Academic Emerald-Teal
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            cursive: ['"Alex Brush"', 'cursive'],
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -15px rgba(19, 26, 24, 0.12)',
+            'gold-glow': '0 10px 30px -5px rgba(180, 130, 40, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* Base Typography & Theme */
+    body {
+      background-color: #FAF8F3;
+      color: #131A18;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animated Cursive Pen-Stroke Reveal */
+    .cursive-accent {
+      font-family: 'Alex Brush', cursive;
+      display: inline-block;
+      line-height: 1.05;
+    }
+    .cursive-reveal {
+      clip-path: inset(0 0% 0 0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F1ECE1; }
+    ::-webkit-scrollbar-thumb { background: #B48228; border-radius: 99px; }
+
+    /* Top Scroll Progress Indicator */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #B48228, #DFBA69, #144E46);
+      z-index: 100;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Cursor Spotlight */
+    #cursor-glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(180, 130, 40, 0.08) 0%, rgba(180, 130, 40, 0) 70%);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      #cursor-glow { display: block; }
+    }
+
+    /* Smooth Heartbeat Animation */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      45% { transform: scale(1); }
+      65% { transform: scale(1.12); }
+    }
+    .heart-pulse {
+      display: inline-block;
+      animation: heartbeat 1.8s infinite;
+    }
+
+    /* Perspective for 3D Hero Card */
+    .perspective-wrap { perspective: 1200px; }
+    #hero-tilt-card {
+      transition: transform 0.2s ease-out;
+      transform-style: preserve-3d;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/25 selection:text-obsidian">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Subtle Cursor Spotlight (Desktop) -->
+  <div id="cursor-glow"></div>
+
+  <!-- =========================================================
+       TOP NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-50 bg-alabaster/90 backdrop-blur-md border-b border-obsidian/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-obsidian text-gold-light flex items-center justify-center font-serif font-bold text-xl border border-gold/40 shadow-sm group-hover:scale-105 transition-transform">
+          R
+        </div>
+        <div class="leading-tight">
+          <span class="font-serif font-bold text-lg sm:text-xl tracking-wide text-obsidian block">RAGHAV LIBRARY</span>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold block">राघव लाइब्रेरी • Kota</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-charcoal/80">
+        <a href="#about" class="hover:text-gold transition-colors">About</a>
+        <a href="#live-seats" class="hover:text-gold transition-colors">Live Seats</a>
+        <a href="#gallery" class="hover:text-gold transition-colors">Gallery</a>
+        <a href="#membership" class="hover:text-gold transition-colors">Plans</a>
+        <a href="#founder" class="hover:text-gold transition-colors">Founder</a>
+        <a href="#testimonials" class="hover:text-gold transition-colors">Reviews</a>
+        <a href="#location" class="hover:text-gold transition-colors">Location</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5">
+        <a href="#claim-desk" class="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-obsidian hover:bg-emeraldLive text-gold-light text-xs font-bold uppercase tracking-wider transition-all shadow-sm">
+          <span>Claim Desk</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <!-- Slide-out Sidebar Trigger -->
+        <button type="button" onclick="toggleSidebar(true)" aria-label="Open menu drawer" class="p-2.5 rounded-xl bg-white border border-obsidian/15 text-obsidian hover:border-gold transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SLIDE-OUT SIDEBAR DRAWER
+  ========================================================== -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-obsidian/50 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="sidebar-drawer" class="fixed top-0 right-0 h-full w-80 max-w-[88vw] bg-alabaster border-l border-obsidian/10 z-[60] transform translate-x-full transition-transform duration-300 flex flex-col justify-between p-6 overflow-y-auto shadow-2xl">
+    <div class="space-y-6">
+      <div class="flex items-center justify-between border-b border-obsidian/10 pb-4">
+        <div>
+          <span class="font-serif font-bold text-xl text-obsidian block">RAGHAV LIBRARY</span>
+          <span class="text-[11px] font-semibold text-emeraldLive flex items-center gap-1.5 mt-0.5">
+            <span class="w-2 h-2 rounded-full bg-emeraldLive animate-pulse"></span>
+            Open 6 AM – 10 PM Daily
+          </span>
+        </div>
+        <button type="button" onclick="toggleSidebar(false)" aria-label="Close sidebar" class="p-2 rounded-xl bg-white border border-obsidian/15 text-obsidian hover:border-gold">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Quick Links -->
+      <nav class="space-y-1 text-sm font-semibold text-obsidian">
+        <a href="#about" onclick="toggleSidebar(false)" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-parchment transition-colors"><span>About Library</span><i data-lucide="chevron-right" class="w-4 h-4 text-gold"></i></a>
+        <a href="#live-seats" onclick="toggleSidebar(false)" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-parchment transition-colors"><span>Live 100-Seat Availability</span><i data-lucide="chevron-right" class="w-4 h-4 text-gold"></i></a>
+        <a href="#gallery" onclick="toggleSidebar(false)" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-parchment transition-colors"><span>Interior Gallery</span><i data-lucide="chevron-right" class="w-4 h-4 text-gold"></i></a>
+        <a href="#membership" onclick="toggleSidebar(false)" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-parchment transition-colors"><span>Shifts &amp; Fee Estimator</span><i data-lucide="chevron-right" class="w-4 h-4 text-gold"></i></a>
+        <a href="#coaching-hubs" onclick="toggleSidebar(false)" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-parchment transition-colors"><span>Coaching Hubs &amp; Notices</span><i data-lucide="chevron-right" class="w-4 h-4 text-gold"></i></a>
+        <a href="#founder" onclick="toggleSidebar(false)" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-parchment transition-colors"><span>Founder &amp; Office</span><i data-lucide="chevron-right" class="w-4 h-4 text-gold"></i></a>
+        <a href="#testimonials" onclick="toggleSidebar(false)" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-parchment transition-colors"><span>Scholar Reviews</span><i data-lucide="chevron-right" class="w-4 h-4 text-gold"></i></a>
+        <a href="#faq" onclick="toggleSidebar(false)" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-parchment transition-colors"><span>Parent &amp; Student FAQ</span><i data-lucide="chevron-right" class="w-4 h-4 text-gold"></i></a>
+        <a href="#claim-desk" onclick="toggleSidebar(false)" class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-obsidian text-gold-light mt-2"><span>Claim Your Desk</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      </nav>
+    </div>
+
+    <!-- Official Contact & Socials -->
+    <div class="pt-6 border-t border-obsidian/10 space-y-4">
+      <div class="text-xs space-y-1.5">
+        <p class="font-bold text-obsidian flex items-start gap-2">
+          <i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+          <span>Main Chauraha, Mahavir Nagar IIIrd, Rangbari Rd, Kota, Rajasthan 324005</span>
+        </p>
+        <div class="pt-1.5 pl-6 space-y-1">
+          <a href="tel:+916378006550" class="block font-semibold text-obsidian hover:text-gold transition-colors">+91 63780 06550</a>
+          <a href="mailto:ramrajvaishnav1989@gmail.com" class="block text-[11px] text-charcoal/75 hover:text-gold transition-colors">ramrajvaishnav1989@gmail.com</a>
+        </div>
+      </div>
+
+      <!-- Sidebar Social Icons -->
+      <div class="flex items-center gap-2 pt-1">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white border border-obsidian/15 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-gold-light transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-8 h-8 rounded-full bg-white border border-obsidian/15 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-gold-light transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-8 h-8 rounded-full bg-white border border-obsidian/15 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-gold-light transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+        </a>
+        <a href="https://wa.me/916378006550?text=Hello%20Raghav%20Library%20Kota!" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-white border border-obsidian/15 flex items-center justify-center text-emeraldLive hover:bg-emeraldLive hover:text-white transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <a href="https://wa.me/916378006550?text=Hello%20Raghav%20Library%20Kota%2C%20I%20want%20to%20inquire%20about%20seat%20availability." target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-emeraldLive hover:bg-emeraldLive/90 text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors">
+          <span>WhatsApp</span>
+        </a>
+        <a href="tel:+916378006550" class="py-2.5 rounded-xl bg-white border border-obsidian/15 hover:border-gold text-obsidian text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors">
+          <span>Call Desk</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       HERO SECTION
+  ========================================================== -->
+  <section class="relative overflow-hidden py-14 sm:py-20 lg:py-24">
+    <!-- Subtle Parallax Backdrop Watermark -->
+    <div id="watermark-focus" class="pointer-events-none select-none absolute -top-6 left-1/2 -translate-x-1/2 font-serif text-[20vw] font-bold tracking-widest text-obsidian/[0.03] whitespace-nowrap">
+      FOCUS
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="hero-reveal inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-obsidian/10 shadow-sm text-xs font-semibold text-obsidian">
+            <span class="flex items-center gap-0.5 text-gold">★★★★★</span>
+            <span>5.0 Google Rating</span>
+            <span class="text-obsidian/25">•</span>
+            <span class="text-emeraldLive font-bold">Mahavir Nagar IIIrd, Kota</span>
+          </div>
+
+          <h1 class="hero-reveal font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-obsidian leading-[1.03] tracking-tight">
+            Where Deep Focus Becomes <br class="hidden sm:block" />
+            <span class="cursive-reveal cursive-accent text-6xl sm:text-7xl lg:text-8xl text-gold font-normal">Unstoppable Rank.</span>
+          </h1>
+
+          <p class="hero-reveal text-base sm:text-lg text-charcoal/80 max-w-2xl leading-relaxed">
+            A calm, climate-controlled study sanctuary at <strong class="text-obsidian">Main Chauraha, Mahavir Nagar IIIrd, Rangbari Rd</strong> engineered exclusively for serious JEE, NEET, and UPSC aspirants in Kota.
+          </p>
+
+          <div class="hero-reveal flex flex-wrap items-center gap-3 pt-1">
+            <a href="#claim-desk" class="px-7 py-4 rounded-full bg-obsidian hover:bg-emeraldLive text-gold-light text-xs font-bold uppercase tracking-widest transition-all shadow-editorial inline-flex items-center gap-2">
+              <span>Reserve Your Cabin</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#live-seats" class="px-7 py-4 rounded-full bg-white border border-obsidian/15 hover:border-gold text-obsidian text-xs font-bold uppercase tracking-widest transition-all inline-flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emeraldLive animate-pulse"></span>
+              <span>Check 100 Live Seats</span>
+            </a>
+          </div>
+
+          <div class="hero-reveal pt-6 border-t border-obsidian/10 grid grid-cols-3 gap-6 max-w-lg">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-charcoal/55 font-semibold">Schedule</p>
+              <p class="font-serif text-2xl font-bold text-obsidian mt-0.5">6 AM – 10 PM</p>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-charcoal/55 font-semibold">Capacity</p>
+              <p class="font-serif text-2xl font-bold text-obsidian mt-0.5">100 Cabins</p>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-charcoal/55 font-semibold">Monthly Fee</p>
+              <p class="font-serif text-2xl font-bold text-obsidian mt-0.5">From ₹500</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 3D Tilt Photo Card -->
+        <div class="lg:col-span-5 perspective-wrap">
+          <div id="hero-tilt-card" class="rounded-[2rem] bg-white p-3 border border-obsidian/10 shadow-editorial relative overflow-hidden">
+            <div class="relative rounded-[1.5rem] overflow-hidden aspect-[4/5] bg-parchment">
+              <img
+                src="1000059930.png"
+                onerror="this.src='https://placehold.co/600x750/131A18/DFBA69?text=RAGHAV+LIBRARY+KOTA'"
+                alt="Raghav Library Kota Interior Study Cabins"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              />
+              <!-- Top Overlay Badge -->
+              <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur text-gold-light text-[10px] font-bold uppercase tracking-widest">
+                  Real Interior View
+                </span>
+                <span class="px-3 py-1 rounded-full bg-emeraldLive/90 backdrop-blur text-white text-[10px] font-bold uppercase tracking-widest flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                  AC &amp; Wi-Fi
+                </span>
+              </div>
+              <!-- Bottom Glass Card -->
+              <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-obsidian/80 backdrop-blur-md border border-white/15 text-alabaster">
+                <p class="font-serif text-xl font-bold text-white">Individual Partitioned Cabins</p>
+                <p class="text-xs text-alabaster/75 mt-0.5">Split AC cooling, cushioned executive chairs &amp; overhead book storage.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ABOUT RAGHAV LIBRARY SECTION
+  ========================================================== -->
+  <section id="about" class="py-16 sm:py-24 bg-white border-y border-obsidian/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 space-y-5 section-header">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">About Our Sanctuary</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-obsidian leading-tight">
+            Built for Silence, <span class="cursive-reveal cursive-accent text-5xl sm:text-6xl text-gold font-normal">Comfort &amp; Results.</span>
+          </h2>
+          <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+            Located right at <strong class="text-obsidian">Main Chauraha, Mahavir Nagar IIIrd, Rangbari Rd</strong>, Raghav Library provides Kota students with a disciplined, pin-drop silent reading hall designed for long hours of distraction-free preparation.
+          </p>
+
+          <!-- Key Library Facts Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-gold">Total Capacity</p>
+              <p class="font-serif text-2xl font-bold text-obsidian mt-1">100 Cabins</p>
+              <p class="text-[11px] text-charcoal/65">Wide 3ft partitioned desks</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-gold">Connectivity</p>
+              <p class="font-serif text-2xl font-bold text-obsidian mt-1">300 Mbps</p>
+              <p class="text-[11px] text-charcoal/65">Dual-band fiber Wi-Fi</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10 col-span-2 sm:col-span-1">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-gold">Timing</p>
+              <p class="font-serif text-2xl font-bold text-obsidian mt-1">6 AM–10 PM</p>
+              <p class="text-[11px] text-charcoal/65">Full &amp; Half-day shifts</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Infrastructure Pillars -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="p-6 rounded-3xl bg-alabaster border border-obsidian/10 hover:border-gold/50 transition-colors">
+            <span class="font-serif text-gold text-xl font-bold">I.</span>
+            <h3 class="font-serif text-2xl font-bold text-obsidian mt-1">High-Wall Privacy Desks</h3>
+            <p class="text-xs text-charcoal/75 mt-1.5 leading-relaxed">Full side partitions eliminate visual distractions so you stay locked into your modules and mock tests.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-alabaster border border-obsidian/10 hover:border-gold/50 transition-colors">
+            <span class="font-serif text-gold text-xl font-bold">II.</span>
+            <h3 class="font-serif text-2xl font-bold text-obsidian mt-1">Cushioned Posture Chairs</h3>
+            <p class="text-xs text-charcoal/75 mt-1.5 leading-relaxed">Comfortable high-back seating built for 10+ hour daily study marathons without back fatigue.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-alabaster border border-obsidian/10 hover:border-gold/50 transition-colors">
+            <span class="font-serif text-gold text-xl font-bold">III.</span>
+            <h3 class="font-serif text-2xl font-bold text-obsidian mt-1">Split AC &amp; Acoustic Drapes</h3>
+            <p class="text-xs text-charcoal/75 mt-1.5 leading-relaxed">Consistent summer cooling paired with heavy curtains that block street glare and outside noise.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-alabaster border border-obsidian/10 hover:border-gold/50 transition-colors">
+            <span class="font-serif text-gold text-xl font-bold">IV.</span>
+            <h3 class="font-serif text-2xl font-bold text-obsidian mt-1">Power Backup &amp; Charging</h3>
+            <p class="text-xs text-charcoal/75 mt-1.5 leading-relaxed">Dedicated inverter backup for lights, fans, and Wi-Fi plus convenient charging access at desks.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-alabaster border border-obsidian/10 hover:border-gold/50 transition-colors">
+            <span class="font-serif text-gold text-xl font-bold">V.</span>
+            <h3 class="font-serif text-2xl font-bold text-obsidian mt-1">Chilled RO Purified Water</h3>
+            <p class="text-xs text-charcoal/75 mt-1.5 leading-relaxed">Hygienic drinking water station maintained daily for refreshing study breaks.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-alabaster border border-obsidian/10 hover:border-gold/50 transition-colors">
+            <span class="font-serif text-gold text-xl font-bold">VI.</span>
+            <h3 class="font-serif text-2xl font-bold text-obsidian mt-1">CCTV &amp; Disciplined Hall</h3>
+            <p class="text-xs text-charcoal/75 mt-1.5 leading-relaxed">24/7 CCTV surveillance and a zero-noise policy ensuring a safe, serious academic atmosphere.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LIVE SHIFT & 100-CABIN OCCUPANCY BOARD
+  ========================================================== -->
+  <section id="live-seats" class="py-16 sm:py-24 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Live Clock -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6 section-header">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emeraldLive/10 border border-emeraldLive/25 text-emeraldLive text-xs font-bold uppercase tracking-[0.18em] mb-3">
+            <span class="w-2 h-2 rounded-full bg-emeraldLive animate-ping"></span>
+            <span>Live Cabin Telemetry • 100 Total Seats</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-obsidian tracking-tight">
+            Real-Time Shift &amp; <span class="cursive-reveal cursive-accent text-5xl sm:text-6xl text-gold font-normal">Seat Availability.</span>
+          </h2>
+          <p class="text-charcoal/75 text-sm sm:text-base max-w-2xl mt-2">
+            Check exact live occupancy across all shifts out of <strong class="text-obsidian">100 total cabins</strong>. Select any shift tab below to inspect currently seated demo scholars and vacant cabin numbers.
+          </p>
+        </div>
+        <div class="px-4 py-2.5 rounded-2xl bg-white border border-obsidian/10 shadow-sm text-xs font-semibold text-obsidian shrink-0">
+          <span class="text-charcoal/60 block text-[10px] uppercase tracking-wider">Live IST Sync</span>
+          <span id="live-ist-clock" class="font-bold text-emeraldLive">Loading IST...</span>
+        </div>
+      </div>
+
+      <!-- 3 Shift Live Summary Cards -->
+      <div id="shift-summary-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Interactive Shift Roster & Visual 100-Cabin Map -->
+      <div class="rounded-[2rem] bg-white border border-obsidian/10 shadow-editorial overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left: Seated Demo Scholars Roster -->
+          <div class="lg:col-span-5 p-6 sm:p-7 border-b lg:border-b-0 lg:border-r border-obsidian/10 flex flex-col justify-between bg-parchment/35">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <span id="active-shift-badge" class="text-[10px] font-bold uppercase tracking-[0.18em] text-gold">Shift Roster</span>
+                  <h3 id="active-shift-title" class="font-serif text-2xl font-bold text-obsidian mt-0.5">Full Day Shift</h3>
+                </div>
+                <span id="active-shift-count-pill" class="px-3 py-1 rounded-full bg-obsidian text-gold-light text-xs font-bold">
+                  55 / 100 Seated
+                </span>
+              </div>
+
+              <!-- Search -->
+              <div class="relative mb-4">
+                <i data-lucide="search" class="w-4 h-4 text-charcoal/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input
+                  id="roster-search-input"
+                  type="text"
+                  oninput="renderActiveShiftRoster()"
+                  placeholder="Search scholar, exam, or cabin #..."
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-obsidian/15 text-xs text-obsidian focus:outline-none focus:border-gold"
+                />
+              </div>
+
+              <!-- Scrollable Student List -->
+              <div id="active-shift-roster" class="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live 100-Cabin Floor Matrix -->
+          <div class="lg:col-span-7 p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h4 class="font-serif text-2xl font-bold text-obsidian">Live 100-Cabin Floor Grid</h4>
+                <p class="text-xs text-charcoal/70">Hover any cabin to see occupant details, or click any green vacant cabin to pre-select it.</p>
+              </div>
+              <span id="cabin-hover-readout" class="px-3 py-1.5 rounded-lg bg-parchment text-xs font-semibold text-obsidian border border-obsidian/10">
+                Hover a cabin #001 – #100
+              </span>
+            </div>
+
+            <!-- 100 Seat Grid -->
+            <div id="cabin-matrix-grid" class="grid grid-cols-10 gap-1.5 sm:gap-2">
+              <!-- 100 Cabins rendered dynamically -->
+            </div>
+
+            <!-- Wing Legend -->
+            <div class="mt-5 pt-4 border-t border-obsidian/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-charcoal/65">
+              <span><strong>Cabins #001–#035:</strong> Wing A (Split AC Front)</span>
+              <span><strong>Cabins #036–#070:</strong> Wing B (Silent Partition Zone)</span>
+              <span><strong>Cabins #071–#100:</strong> Wing C (Full-Day Row)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MEMBERSHIP PASSES & FEE ESTIMATOR
+  ========================================================== -->
+  <section id="membership" class="py-16 sm:py-24 bg-parchment/60 border-y border-obsidian/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 section-header">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Transparent Pricing</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-obsidian mt-2">
+          Official Shifts &amp; <span class="cursive-reveal cursive-accent text-5xl sm:text-6xl text-gold font-normal">Study Passes.</span>
+        </h2>
+        <p class="text-sm text-charcoal/75 mt-2">Simple, student-friendly monthly fees with zero hidden registration charges.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 max-w-5xl mx-auto">
+        <!-- Pass 1: Morning Shift -->
+        <div class="pass-card rounded-3xl bg-white p-8 border border-obsidian/10 flex flex-col justify-between hover:shadow-editorial transition-all">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-charcoal/55">Half Day • 8 Hours</span>
+            <h3 class="font-serif text-3xl font-bold text-obsidian mt-2">Morning Shift</h3>
+            <p class="font-serif text-4xl font-bold text-gold mt-2">₹500 <span class="text-xs font-sans font-medium text-charcoal/60">/ month</span></p>
+            <p class="text-xs text-charcoal/70 mt-2">6:00 AM to 2:00 PM — Ideal for early risers and focused morning revision.</p>
+            <ul class="mt-6 space-y-3 text-sm text-charcoal/85 border-t border-obsidian/10 pt-6">
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-gold"></i> 6:00 AM – 2:00 PM Access</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-gold"></i> Full AC &amp; High-Speed Wi-Fi</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-gold"></i> RO Purified Water</li>
+            </ul>
+          </div>
+          <a href="#claim-desk" onclick="selectShiftPlan('Morning Shift (6 AM - 2 PM) — ₹500/mo')" class="mt-8 w-full py-3.5 rounded-full border border-obsidian/20 hover:bg-obsidian hover:text-alabaster text-obsidian text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center">
+            Select Morning Shift
+          </a>
+        </div>
+
+        <!-- Pass 2 (Featured): Full Day -->
+        <div class="pass-card rounded-3xl bg-obsidian text-alabaster p-8 border border-gold/40 shadow-2xl relative flex flex-col justify-between md:-translate-y-3">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold text-white text-[10px] font-bold uppercase tracking-widest shadow">
+            Most Popular • Full Day
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-light">Full Day • 16 Hours</span>
+            <h3 class="font-serif text-3xl font-bold text-white mt-2">Full Day Cabin</h3>
+            <p class="font-serif text-4xl font-bold text-gold-light mt-2">₹800 <span class="text-xs font-sans font-medium text-alabaster/60">/ month</span></p>
+            <p class="text-xs text-alabaster/70 mt-2">6:00 AM to 10:00 PM — Your dedicated seat &amp; overhead book storage all day long.</p>
+            <ul class="mt-6 space-y-3 text-sm text-alabaster/90 border-t border-white/15 pt-6">
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-gold-light"></i> 6:00 AM – 10:00 PM Access</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-gold-light"></i> Reserved Partitioned Cabin</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-gold-light"></i> Overhead Book Shelf Storage</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-gold-light"></i> Dedicated Power &amp; Fiber Wi-Fi</li>
+            </ul>
+          </div>
+          <a href="#claim-desk" onclick="selectShiftPlan('Full Day Shift (6 AM - 10 PM) — ₹800/mo')" class="mt-8 w-full py-3.5 rounded-full bg-gold hover:bg-gold-light text-obsidian text-xs font-bold uppercase tracking-wider transition-all shadow-gold-glow flex items-center justify-center">
+            Claim Full Day Cabin
+          </a>
+        </div>
+
+        <!-- Pass 3: Evening Shift -->
+        <div class="pass-card rounded-3xl bg-white p-8 border border-obsidian/10 flex flex-col justify-between hover:shadow-editorial transition-all">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-charcoal/55">Half Day • 8 Hours</span>
+            <h3 class="font-serif text-3xl font-bold text-obsidian mt-2">Evening Shift</h3>
+            <p class="font-serif text-4xl font-bold text-gold mt-2">₹500 <span class="text-xs font-sans font-medium text-charcoal/60">/ month</span></p>
+            <p class="text-xs text-charcoal/70 mt-2">2:00 PM to 10:00 PM — Tailored for afternoon classes and late evening study.</p>
+            <ul class="mt-6 space-y-3 text-sm text-charcoal/85 border-t border-obsidian/10 pt-6">
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-gold"></i> 2:00 PM – 10:00 PM Access</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-gold"></i> Uninterrupted Inverter &amp; AC</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-gold"></i> CCTV Monitored Safe Premise</li>
+            </ul>
+          </div>
+          <a href="#claim-desk" onclick="selectShiftPlan('Evening Shift (2 PM - 10 PM) — ₹500/mo')" class="mt-8 w-full py-3.5 rounded-full border border-obsidian/20 hover:bg-obsidian hover:text-alabaster text-obsidian text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center">
+            Select Evening Shift
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Fee & Duration Estimator -->
+      <div id="fee-calculator" class="mt-14 max-w-5xl mx-auto rounded-[2rem] bg-white border border-obsidian/10 p-6 sm:p-9 shadow-editorial">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">Official Fee Estimator</span>
+              <h3 class="font-serif text-3xl font-bold text-obsidian mt-1">Customize Your Study Tenure</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Select your shift and duration to preview your estimated investment.</p>
+            </div>
+
+            <!-- Shift Type Selector -->
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal/70 mb-2">1. Choose Shift Category</label>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" onclick="setCalcShift('morning', 500, 'Morning Shift (6 AM - 2 PM) — ₹500/mo', this)" class="calc-shift-btn py-2.5 px-3 rounded-xl border border-obsidian/15 bg-alabaster text-xs font-bold text-obsidian transition-all">
+                  Morning (₹500)
+                </button>
+                <button type="button" onclick="setCalcShift('full', 800, 'Full Day Shift (6 AM - 10 PM) — ₹800/mo', this)" class="calc-shift-btn active py-2.5 px-3 rounded-xl border border-obsidian bg-obsidian text-xs font-bold text-gold-light transition-all">
+                  Full Day (₹800)
+                </button>
+                <button type="button" onclick="setCalcShift('evening', 500, 'Evening Shift (2 PM - 10 PM) — ₹500/mo', this)" class="calc-shift-btn py-2.5 px-3 rounded-xl border border-obsidian/15 bg-alabaster text-xs font-bold text-obsidian transition-all">
+                  Evening (₹500)
+                </button>
+              </div>
+            </div>
+
+            <!-- Duration Selector -->
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal/70 mb-2">2. Select Tenure Duration</label>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" onclick="setCalcMonths(1, 0, this)" class="calc-month-btn active py-2.5 px-3 rounded-xl border border-obsidian bg-obsidian text-xs font-bold text-gold-light transition-all">
+                  1 Month
+                </button>
+                <button type="button" onclick="setCalcMonths(3, 5, this)" class="calc-month-btn py-2.5 px-3 rounded-xl border border-obsidian/15 bg-alabaster text-xs font-bold text-obsidian transition-all">
+                  3 Months (5% Off)
+                </button>
+                <button type="button" onclick="setCalcMonths(6, 10, this)" class="calc-month-btn py-2.5 px-3 rounded-xl border border-obsidian/15 bg-alabaster text-xs font-bold text-obsidian transition-all">
+                  6 Months (10% Off)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Summary Card -->
+          <div class="lg:col-span-5 rounded-3xl bg-obsidian text-alabaster p-6 sm:p-7 border border-gold/30 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-light">Estimated Plan Summary</span>
+                <span id="calc-savings-badge" class="hidden px-2.5 py-0.5 rounded-full bg-emeraldLive text-white text-[10px] font-bold">Save 10%</span>
+              </div>
+              <h4 id="calc-plan-title" class="font-serif text-2xl font-bold text-white mt-1.5">Full Day Shift (6 AM - 10 PM)</h4>
+              <p id="calc-plan-sub" class="text-xs text-alabaster/70 mt-0.5">1 Month Tenure • Standard Overhead Shelf</p>
+
+              <div class="mt-5 pt-5 border-t border-white/15 flex items-baseline justify-between">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-alabaster/60 block">Total Payable</span>
+                  <span id="calc-total-price" class="font-serif text-4xl font-bold text-gold-light">₹800</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[11px] text-alabaster/60 block">Effective Monthly</span>
+                  <span id="calc-monthly-rate" class="text-sm font-bold text-white">₹800 / mo</span>
+                </div>
+              </div>
+            </div>
+            <a href="#claim-desk" onclick="lockCalcPlan()" class="w-full py-3 rounded-full bg-gold hover:bg-gold-light text-obsidian text-xs font-bold uppercase tracking-wider flex items-center justify-center transition-colors">
+              Lock This Plan &amp; Reserve
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       GALLERY SECTION
+  ========================================================== -->
+  <section id="gallery" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 section-header">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Interior Tour</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-obsidian mt-2">
+          Inside Our <span class="cursive-reveal cursive-accent text-5xl sm:text-6xl text-gold font-normal">Reading Hall.</span>
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="rounded-3xl overflow-hidden border border-obsidian/10 shadow-sm group bg-parchment aspect-[4/3]">
+          <img src="1000059930.png" onerror="this.src='https://placehold.co/600x450/131A18/DFBA69?text=Partitioned+Cabins'" alt="Actual Library Cabins" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <div class="rounded-3xl overflow-hidden border border-obsidian/10 shadow-sm group bg-parchment aspect-[4/3]">
+          <img src="https://placehold.co/600x450/144E46/FAF8F3?text=Silent+AC+Study+Hall" alt="Silent AC Study Hall" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <div class="rounded-3xl overflow-hidden border border-obsidian/10 shadow-sm group bg-parchment aspect-[4/3]">
+          <img src="https://placehold.co/600x450/B48228/131A18?text=Evening+Reading+Ambience" alt="Evening Reading Ambience" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOUNDER & OFFICE SECTION
+  ========================================================== -->
+  <section id="founder" class="py-16 sm:py-24 bg-alabaster border-y border-obsidian/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-[2rem] overflow-hidden border border-obsidian/10 shadow-editorial bg-white p-3">
+            <img src="https://placehold.co/500x580/131A18/DFBA69?text=Founder+%26+Office" alt="Founder Raghav Library" class="w-full h-full object-cover rounded-[1.5rem] aspect-[4/5]" />
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Founder's Vision</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-obsidian">
+            Dedicated to Kota's <span class="cursive-reveal cursive-accent text-5xl sm:text-6xl text-gold font-normal">Brightest Minds.</span>
+          </h2>
+          <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+            Built with a single promise: every student at Mahavir Nagar IIIrd deserves a peaceful, affordable, and well-cooled desk where focus comes effortlessly. Our administrative desk is always available on-site for seat allocations, shift upgrades, and parent inquiries.
+          </p>
+          <p class="cursive-accent text-4xl text-obsidian pt-1">Raghav Library Management</p>
+
+          <!-- Direct Founder / Office Contact Pills -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 text-[11px] font-semibold">
+            <a href="tel:+916378006550" class="px-4 py-2 rounded-full bg-white border border-obsidian/15 text-obsidian hover:border-gold transition-colors">
+              Call / WhatsApp: +91 63780 06550
+            </a>
+            <a href="mailto:ramrajvaishnav1989@gmail.com" class="px-4 py-2 rounded-full bg-white border border-obsidian/15 text-charcoal/80 hover:border-gold transition-colors">
+              ramrajvaishnav1989@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       COACHING HUBS & TESTIMONIALS
+  ========================================================== -->
+  <section id="coaching-hubs" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Strategic Location</span>
+          <h2 class="font-serif text-4xl font-bold text-obsidian">Minutes from Kota's Top Coaching Hubs</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10">
+              <p class="font-bold text-sm text-obsidian">ALLEN (Sankalp / Samarth)</p>
+              <p class="text-xs text-charcoal/70 mt-1">~5–8 min by e-rickshaw / walk</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10">
+              <p class="font-bold text-sm text-obsidian">Resonance &amp; Reliable</p>
+              <p class="text-xs text-charcoal/70 mt-1">~6–10 min commute on Rangbari Rd</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10">
+              <p class="font-bold text-sm text-obsidian">Motion Education</p>
+              <p class="text-xs text-charcoal/70 mt-1">Direct route from Main Chauraha</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10">
+              <p class="font-bold text-sm text-obsidian">Mahavir Nagar PG &amp; Hostels</p>
+              <p class="text-xs text-charcoal/70 mt-1">Walking distance (1–3 min)</p>
+            </div>
+          </div>
+        </div>
+        <div id="testimonials" class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Scholar Voices</span>
+          <h2 class="font-serif text-3xl font-bold text-obsidian">Trusted by Students</h2>
+          <div class="p-5 rounded-2xl bg-alabaster border border-obsidian/10">
+            <p class="text-gold text-xs mb-1">★★★★★</p>
+            <p class="text-xs text-charcoal/80 leading-relaxed">"Best peaceful study library near Rangbari Road. AC cooling and high-partitioned desks helped me stay consistent for NEET."</p>
+            <p class="text-xs font-bold text-obsidian mt-2">— Ankit Sharma, NEET Aspirant</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-alabaster border border-obsidian/10">
+            <p class="text-gold text-xs mb-1">★★★★★</p>
+            <p class="text-xs text-charcoal/80 leading-relaxed">"Very affordable at ₹800 full day with clean drinking water and zero disturbance. Highly recommended for JEE students."</p>
+            <p class="text-xs font-bold text-obsidian mt-2">— Priya Verma, JEE Advanced</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CLAIM YOUR DESK FORM
+  ========================================================== -->
+  <section id="claim-desk" class="py-16 sm:py-24 bg-obsidian text-alabaster">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">Instant Admission</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mt-2">
+              Claim Your <span class="cursive-reveal cursive-accent text-5xl sm:text-6xl text-gold-light font-normal">Study Desk.</span>
+            </h2>
+            <p class="text-sm text-alabaster/75 mt-3">Fill out the form to lock your preferred shift or send an instant inquiry directly on WhatsApp.</p>
+          </div>
+
+          <!-- Direct Contact Box -->
+          <div class="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-3 text-xs">
+            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-light">Direct Admission Helpline</p>
+            <a href="tel:+916378006550" class="flex items-center gap-2.5 text-white hover:text-gold-light transition-colors font-semibold">
+              <i data-lucide="phone-call" class="w-4 h-4 text-gold-light"></i>
+              <span>+91 63780 06550</span>
+            </a>
+            <a href="mailto:ramrajvaishnav1989@gmail.com" class="flex items-center gap-2.5 text-alabaster/80 hover:text-gold-light transition-colors">
+              <i data-lucide="mail" class="w-4 h-4 text-gold-light"></i>
+              <span>ramrajvaishnav1989@gmail.com</span>
+            </a>
+            <a href="https://wa.me/916378006550?text=Hello%20Raghav%20Library%20Kota%2C%20I%20would%20like%20to%20inquire%20about%20a%20study%20cabin." target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-emerald-400 hover:text-emerald-300 transition-colors font-semibold">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp Instant Chat: +91 63780 06550</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white text-obsidian rounded-[2rem] p-6 sm:p-8 shadow-2xl">
+          <form id="inline-claim-form" onsubmit="handleInlineClaimSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Full Name *</label>
+                <input id="inline-name" type="text" required placeholder="e.g. Rahul Sharma" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-obsidian/15 text-sm focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Phone / WhatsApp *</label>
+                <input id="inline-phone" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-obsidian/15 text-sm focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Target Exam</label>
+                <select id="inline-exam" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-obsidian/15 text-sm focus:outline-none focus:border-gold">
+                  <option>NEET-UG</option>
+                  <option>JEE Main / Advanced</option>
+                  <option>UPSC / RPSC / RAS</option>
+                  <option>CA / CS / Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Preferred Cabin / Date</label>
+                <input id="inline-date" type="text" placeholder="e.g. Cabin #025 / Today" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-obsidian/15 text-sm focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal/70 mb-1.5">Official Shift Plan</label>
+              <select id="inline-shift-select" class="w-full px-4 py-3.5 rounded-xl bg-alabaster border border-obsidian/15 text-sm text-obsidian focus:outline-none focus:border-gold transition-colors">
+                <option value="Full Day Shift (6 AM - 10 PM) — ₹800/mo">Full Day Shift (6 AM – 10 PM) — ₹800/mo</option>
+                <option value="Morning Shift (6 AM - 2 PM) — ₹500/mo">Morning Shift (6 AM – 2 PM) — ₹500/mo</option>
+                <option value="Evening Shift (2 PM - 10 PM) — ₹500/mo">Evening Shift (2 PM – 10 PM) — ₹500/mo</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-obsidian hover:bg-emeraldLive text-gold-light text-xs font-bold uppercase tracking-wider transition-colors">
+                Confirm Desk Request
+              </button>
+              <button type="button" onclick="sendWhatsAppInquiryFromForm()" class="w-full py-3.5 rounded-xl bg-emeraldLive hover:bg-emeraldLive/90 text-white text-xs font-bold uppercase tracking-wider transition-colors">
+                Send via WhatsApp
+              </button>
+            </div>
+
+            <div class="text-center pt-1">
+              <button type="button" onclick="sendEmailInquiryFromForm()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal/70 hover:text-gold transition-colors">
+                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                <span>Or send an Email Copy to ramrajvaishnav1989@gmail.com</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Inline Success Confirmation -->
+          <div id="inline-claim-success" class="hidden py-10 text-center space-y-4">
+            <div class="w-16 h-16 rounded-full bg-emeraldLive/10 text-emeraldLive flex items-center justify-center mx-auto">
+              <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-3xl font-bold text-obsidian">Cabin Request Logged!</h3>
+            <p id="inline-claim-summary" class="text-sm text-charcoal/75 max-w-md mx-auto">
+              Thank you! Your study desk at Raghav Library (Main Chauraha, Mahavir Nagar IIIrd) has been reserved for your visit.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <a id="post-submit-wa-btn" href="https://wa.me/916378006550" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-emeraldLive text-white text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 hover:bg-emeraldLive/90 transition-colors">
+                <span>Chat on WhatsApp Now</span>
+              </a>
+              <button type="button" onclick="resetInlineClaimForm()" class="px-5 py-2.5 rounded-full border border-obsidian/20 text-obsidian text-xs font-semibold uppercase tracking-wider hover:border-gold">
+                Submit Another
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LOCATION & GOOGLE MAPS SECTION
+  ========================================================== -->
+  <section id="location" class="py-16 sm:py-24 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">Visit Us</span>
+          <h2 class="font-serif text-4xl font-bold text-obsidian">Main Chauraha, Mahavir Nagar IIIrd</h2>
+          <p class="text-sm text-charcoal/80">Rangbari Rd, Kota, Rajasthan 324005</p>
+
+          <!-- Official Contact Details Strip -->
+          <div class="p-5 rounded-2xl bg-white border border-obsidian/10 space-y-2.5 text-xs shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-charcoal/60 font-semibold">Admission Phone:</span>
+              <a href="tel:+916378006550" class="font-bold text-obsidian hover:text-gold transition-colors">+91 63780 06550</a>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-charcoal/60 font-semibold">Official Email:</span>
+              <a href="mailto:ramrajvaishnav1989@gmail.com" class="font-bold text-obsidian hover:text-gold transition-colors">ramrajvaishnav1989@gmail.com</a>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-charcoal/60 font-semibold">WhatsApp Desk:</span>
+              <a href="https://wa.me/916378006550?text=Hello%20Raghav%20Library%20Kota!" target="_blank" rel="noopener noreferrer" class="font-bold text-emeraldLive hover:underline">Chat on WhatsApp →</a>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <a href="https://wa.me/916378006550" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white border border-obsidian/15 flex items-center justify-center text-emeraldLive hover:bg-emeraldLive hover:text-white transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white border border-obsidian/15 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-gold-light transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-[2rem] overflow-hidden border border-obsidian/10 shadow-editorial h-80 sm:h-96 bg-parchment">
+            <iframe
+              title="Raghav Library Kota Google Map"
+              src="https://www.google.com/maps?q=Mahavir+Nagar+IIIrd,+Rangbari+Rd,+Kota,+Rajasthan+324005&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="bg-obsidian text-alabaster py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <span class="font-serif font-bold text-2xl tracking-wide text-white">RAGHAV LIBRARY</span>
+        <p class="text-xs text-alabaster/60 mt-1">राघव लाइब्रेरी • Main Chauraha, Mahavir Nagar IIIrd, Rangbari Rd, Kota, Rajasthan 324005</p>
+        <p class="text-xs text-gold-light/90 mt-1.5">WhatsApp: +91 63780 06550 • Email: ramrajvaishnav1989@gmail.com</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/916378006550?text=Hello%20Raghav%20Library%20Kota!" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-emerald-400 hover:bg-emeraldLive hover:text-white hover:border-emeraldLive transition-all">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-alabaster hover:bg-gold hover:text-obsidian transition-all">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-alabaster hover:bg-gold hover:text-obsidian transition-all">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-white/10 text-center text-xs text-alabaster/60">
+      © <span id="footer-year">2026</span> RAGHAV LIBRARY KOTA. All Rights Reserved. Made with <span class="heart-pulse text-red-500">❤️</span> for Kota's Scholars.
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Direct Inquiry Button -->
+  <a
+    href="https://wa.me/916378006550?text=Hello%20Raghav%20Library%20Kota%2C%20I%20want%20to%20inquire%20about%20cabin%20availability."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp Direct Inquiry"
+    class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 px-4 py-3 rounded-full bg-emeraldLive hover:bg-emeraldLive/95 text-white shadow-2xl border border-white/20 transition-all hover:scale-105 active:scale-95"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span class="text-xs font-bold uppercase tracking-wider hidden sm:inline">WhatsApp Us</span>
+  </a>
+
+  <!-- =========================================================
+       HOSTINGER-STYLE "ASK AI" FLOATING CHATBOT
+  ========================================================== -->
+  <div id="ai-chatbot-root" class="fixed bottom-20 right-5 z-50 flex flex-col items-end">
+    <!-- Chat Window -->
+    <div id="ai-chat-window" class="hidden mb-3 w-[340px] max-w-[92vw] rounded-2xl bg-white border border-obsidian/15 shadow-2xl overflow-hidden flex flex-col">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-obsidian via-emeraldLive to-obsidian px-4 py-3 text-white flex items-center justify-between">
+        <div>
+          <p class="font-bold text-sm tracking-wide flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Ask AI — Raghav Library
+          </p>
+          <p class="text-[10px] text-white/75">Live Seat Booking, Checkout &amp; Help</p>
+        </div>
+        <button type="button" onclick="toggleAIChat(false)" aria-label="Close AI Chat" class="rounded-lg px-2 py-1 text-white/80 hover:text-white hover:bg-white/10 text-xs">
+          ✕
+        </button>
+      </div>
+
+      <!-- Messages -->
+      <div id="ai-chat-messages" class="h-72 overflow-y-auto p-3.5 space-y-2.5 bg-alabaster text-xs">
+        <div class="flex justify-start">
+          <div class="max-w-[88%] rounded-2xl rounded-bl-sm bg-white border border-obsidian/10 px-3.5 py-2.5 text-obsidian leading-relaxed shadow-sm">
+            Hi! 👋 I'm the <strong>Raghav Library AI</strong>.<br />
+            Try typing:<br />
+            • <em>"Book Seat 60 for Rahul Sharma, Morning Shift, JEE"</em><br />
+            • <em>"Checkout Seat 01"</em><br />
+            • <em>"How many seats are vacant?"</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Form -->
+      <form onsubmit="handleAIChatSubmit(event)" class="flex items-center gap-2 border-t border-obsidian/10 bg-white p-2.5">
+        <input
+          id="ai-chat-input"
+          type="text"
+          placeholder="Book Seat 60 for Rahul..."
+          class="flex-1 rounded-xl border border-obsidian/15 bg-alabaster px-3 py-2 text-xs text-obsidian focus:border-gold focus:outline-none"
+        />
+        <button type="submit" class="rounded-xl bg-gold hover:bg-gold-light text-obsidian px-3.5 py-2 text-xs font-bold transition-colors">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <button
+      type="button"
+      onclick="toggleAIChat()"
+      aria-label="Open Ask AI Chatbot"
+      class="flex items-center gap-2 rounded-full bg-gradient-to-r from-obsidian to-emeraldLive px-4 py-3 text-xs font-bold uppercase tracking-wider text-gold-light shadow-2xl border border-gold/40 hover:scale-105 active:scale-95 transition-transform"
+    >
+      <span>✨</span>
+      <span>Ask AI</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MAIN APPLICATION SCRIPT
+  ========================================================== -->
+  <script>
+    // Initialize Lucide icons
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    // Dynamic Footer Year
+    const footerYearEl = document.getElementById('footer-year');
+    if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
+
+    // Top Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      const bar = document.getElementById('scroll-progress');
+      if (bar) bar.style.width = `${scrolled}%`;
+    });
+
+    // Subtle Desktop Cursor Spotlight
+    const cursorGlow = document.getElementById('cursor-glow');
+    if (cursorGlow) {
+      window.addEventListener('mousemove', (e) => {
+        cursorGlow.style.left = `${e.clientX}px`;
+        cursorGlow.style.top = `${e.clientY}px`;
+      });
+    }
+
+    // Slide-Out Sidebar Drawer Toggle
+    function toggleSidebar(open) {
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const drawer = document.getElementById('sidebar-drawer');
+      if (!backdrop || !drawer) return;
+      if (open) {
+        backdrop.classList.remove('hidden');
+        setTimeout(() => {
+          backdrop.classList.remove('opacity-0');
+          drawer.classList.remove('translate-x-full');
+        }, 10);
+      } else {
+        backdrop.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 300);
+      }
+    }
+
+    // Live IST Clock
+    function updateLiveISTClock() {
+      const el = document.getElementById('live-ist-clock');
+      if (!el) return;
+      const now = new Date();
+      el.textContent = now.toLocaleTimeString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      }) + ' IST';
+    }
+    updateLiveISTClock();
+    setInterval(updateLiveISTClock, 1000);
+
+    // =========================================================================
+    // LIVE 100-CABIN SHIFT & DEMO SCHOLAR ENGINE
+    // =========================================================================
+    const TOTAL_LIBRARY_SEATS = 100;
+
+    const demoNames = [
+      'Aarav Sharma', 'Priya Verma', 'Rohan Gupta', 'Sneha Joshi', 'Vikram Rathore',
+      'Ananya Agarwal', 'Karan Meena', 'Pooja Choudhary', 'Aditya Jain', 'Neha Bansal',
+      'Siddharth Singh', 'Kavya Tiwari', 'Harshvardhan Soni', 'Ritu Yadav', 'Manish Kumar',
+      'Divya Pareek', 'Ayush Goyal', 'Nandini Mishra', 'Rahul Nagar', 'Shruti Sharma'
+    ];
+    const demoExams = ['JEE Main', 'JEE Adv', 'NEET-UG', 'UPSC', 'RPSC RAS', 'CA Inter'];
+
+    function buildDemoStudents(count, prefix, startSeat, step) {
+      const list = [];
+      let seatNum = startSeat;
+      for (let i = 0; i < count; i++) {
+        if (seatNum > TOTAL_LIBRARY_SEATS) seatNum = (seatNum % TOTAL_LIBRARY_SEATS) + 1;
+        list.push({
+          id: `${prefix}-${String(i + 1).padStart(2, '0')}`,
+          name: demoNames[i % demoNames.length],
+          exam: demoExams[i % demoExams.length],
+          seat: seatNum
+        });
+        seatNum += step;
+      }
+      return list;
+    }
+
+    const libraryShifts = [
+      {
+        id: 'fullday',
+        name: 'Full Day Shift (₹800/mo)',
+        timing: '6:00 AM – 10:00 PM',
+        selectValue: 'Full Day Shift (6 AM - 10 PM) — ₹800/mo',
+        students: buildDemoStudents(55, 'FULL', 1, 1)
+      },
+      {
+        id: 'morning',
+        name: 'Morning Shift (₹500/mo)',
+        timing: '6:00 AM – 2:00 PM',
+        selectValue: 'Morning Shift (6 AM - 2 PM) — ₹500/mo',
+        students: buildDemoStudents(22, 'MORN', 4, 2)
+      },
+      {
+        id: 'evening',
+        name: 'Evening Shift (₹500/mo)',
+        timing: '2:00 PM – 10:00 PM',
+        selectValue: 'Evening Shift (2 PM - 10 PM) — ₹500/mo',
+        students: buildDemoStudents(18, 'EVE', 5, 3)
+      }
+    ];
+
+    let selectedShiftId = 'fullday';
+
+    function renderShiftSummaryCards() {
+      const grid = document.getElementById('shift-summary-grid');
+      if (!grid) return;
+      grid.innerHTML = libraryShifts.map(s => {
+        const isActive = s.id === selectedShiftId;
+        const occupied = s.students.length;
+        const vacant = TOTAL_LIBRARY_SEATS - occupied;
+        return `
+          <button
+            type="button"
+            onclick="selectLiveShift('${s.id}')"
+            class="text-left p-6 rounded-3xl border transition-all ${
+              isActive
+                ? 'bg-obsidian text-white border-gold/50 shadow-editorial'
+                : 'bg-white text-obsidian border-obsidian/10 hover:border-gold/50'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-widest ${isActive ? 'text-gold-light' : 'text-charcoal/60'}">${s.timing}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isActive ? 'bg-emeraldLive text-white' : 'bg-emeraldLive/10 text-emeraldLive'}">
+                ${vacant} Vacant
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold mt-2">${s.name}</h3>
+            <div class="mt-4 w-full h-2 rounded-full ${isActive ? 'bg-white/15' : 'bg-parchment'} overflow-hidden">
+              <div class="h-full bg-gold rounded-full" style="width:${occupied}%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] mt-2 ${isActive ? 'text-alabaster/75' : 'text-charcoal/70'}">
+              <span><strong>${occupied}</strong> Occupied</span>
+              <span><strong>${TOTAL_LIBRARY_SEATS}</strong> Total</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectLiveShift(id) {
+      selectedShiftId = id;
+      renderShiftSummaryCards();
+      renderActiveShiftRoster();
+      renderCabinMatrix();
+    }
+
+    function renderActiveShiftRoster() {
+      const shift = libraryShifts.find(s => s.id === selectedShiftId) || libraryShifts[0];
+      const titleEl = document.getElementById('active-shift-title');
+      const countEl = document.getElementById('active-shift-count-pill');
+      const rosterEl = document.getElementById('active-shift-roster');
+      const q = (document.getElementById('roster-search-input')?.value || '').toLowerCase().trim();
+
+      if (titleEl) titleEl.textContent = shift.name;
+      if (countEl) countEl.textContent = `${shift.students.length} / ${TOTAL_LIBRARY_SEATS} Seated`;
+      if (!rosterEl) return;
+
+      const filtered = shift.students.filter(st =>
+        !q || st.name.toLowerCase().includes(q) || st.exam.toLowerCase().includes(q) || String(st.seat).includes(q)
+      );
+
+      if (!filtered.length) {
+        rosterEl.innerHTML = `<p class="text-xs text-charcoal/60 text-center py-6">No matching scholar found.</p>`;
+        return;
+      }
+
+      rosterEl.innerHTML = filtered.map(st => `
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-obsidian/10 text-xs">
+          <div>
+            <p class="font-bold text-obsidian">${st.name}</p>
+            <p class="text-[10px] text-charcoal/65">${st.exam} • ID ${st.id}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-parchment font-bold text-obsidian text-[11px]">#${String(st.seat).padStart(3, '0')}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderCabinMatrix() {
+      const shift = libraryShifts.find(s => s.id === selectedShiftId) || libraryShifts[0];
+      const grid = document.getElementById('cabin-matrix-grid');
+      const readout = document.getElementById('cabin-hover-readout');
+      if (!grid) return;
+
+      const occupiedMap = {};
+      shift.students.forEach(st => { occupiedMap[st.seat] = st; });
+
+      let html = '';
+      for (let i = 1; i <= TOTAL_LIBRARY_SEATS; i++) {
+        const occ = occupiedMap[i];
+        const label = `#${String(i).padStart(3, '0')}`;
+        if (occ) {
+          html += `<button type="button" onmouseenter="setReadout('${label} — ${occ.name} (${occ.exam})')" class="aspect-square rounded-lg bg-obsidian/85 text-gold-light text-[9px] sm:text-[10px] font-bold flex items-center justify-center cursor-default">${i}</button>`;
+        } else {
+          html += `<button type="button" onclick="pickVacantCabin(${i}, '${shift.selectValue}')" onmouseenter="setReadout('${label} — Vacant (Click to Reserve)')" class="aspect-square rounded-lg bg-emeraldLive/15 hover:bg-emeraldLive text-emeraldLive hover:text-white border border-emeraldLive/30 text-[9px] sm:text-[10px] font-bold flex items-center justify-center transition-colors">${i}</button>`;
+        }
+      }
+      grid.innerHTML = html;
+      if (readout) readout.textContent = `Showing ${shift.students.length} occupied, ${TOTAL_LIBRARY_SEATS - shift.students.length} vacant`;
+    }
+
+    function setReadout(text) {
+      const readout = document.getElementById('cabin-hover-readout');
+      if (readout) readout.textContent = text;
+    }
+
+    function pickVacantCabin(seatNum, shiftValue) {
+      const dateInput = document.getElementById('inline-date');
+      const shiftSelect = document.getElementById('inline-shift-select');
+      if (dateInput) dateInput.value = `Cabin #${String(seatNum).padStart(3, '0')}`;
+      if (shiftSelect) shiftSelect.value = shiftValue;
+      document.getElementById('claim-desk')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    renderShiftSummaryCards();
+    renderActiveShiftRoster();
+    renderCabinMatrix();
+
+    // =========================================================================
+    // FEE ESTIMATOR LOGIC
+    // =========================================================================
+    let calcBaseMonthly = 800;
+    let calcShiftLabel = 'Full Day Shift (6 AM - 10 PM) — ₹800/mo';
+    let calcMonths = 1;
+    let calcDiscountPct = 0;
+
+    function updateFeeCalculator() {
+      const rawTotal = calcBaseMonthly * calcMonths;
+      const discountedTotal = Math.round(rawTotal * (1 - calcDiscountPct / 100));
+      const monthlyEff = Math.round(discountedTotal / calcMonths);
+
+      document.getElementById('calc-plan-title').textContent = calcShiftLabel.split(' — ')[0];
+      document.getElementById('calc-plan-sub').textContent = `${calcMonths} Month${calcMonths > 1 ? 's' : ''} Tenure • Standard Overhead Shelf`;
+      document.getElementById('calc-total-price').textContent = `₹${discountedTotal}`;
+      document.getElementById('calc-monthly-rate').textContent = `₹${monthlyEff} / mo`;
+
+      const badge = document.getElementById('calc-savings-badge');
+      if (badge) {
+        if (calcDiscountPct > 0) {
+          badge.textContent = `Save ${calcDiscountPct}%`;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+    }
+
+    function setCalcShift(type, price, label, btn) {
+      calcBaseMonthly = price;
+      calcShiftLabel = label;
+      document.querySelectorAll('.calc-shift-btn').forEach(b => {
+        b.className = 'calc-shift-btn py-2.5 px-3 rounded-xl border border-obsidian/15 bg-alabaster text-xs font-bold text-obsidian transition-all';
+      });
+      if (btn) {
+        btn.className = 'calc-shift-btn active py-2.5 px-3 rounded-xl border border-obsidian bg-obsidian text-xs font-bold text-gold-light transition-all';
+      }
+      updateFeeCalculator();
+    }
+
+    function setCalcMonths(months, discount, btn) {
+      calcMonths = months;
+      calcDiscountPct = discount;
+      document.querySelectorAll('.calc-month-btn').forEach(b => {
+        b.className = 'calc-month-btn py-2.5 px-3 rounded-xl border border-obsidian/15 bg-alabaster text-xs font-bold text-obsidian transition-all';
+      });
+      if (btn) {
+        btn.className = 'calc-month-btn active py-2.5 px-3 rounded-xl border border-obsidian bg-obsidian text-xs font-bold text-gold-light transition-all';
+      }
+      updateFeeCalculator();
+    }
+
+    function selectShiftPlan(planValue) {
+      const sel = document.getElementById('inline-shift-select');
+      if (sel) sel.value = planValue;
+    }
+
+    function lockCalcPlan() {
+      selectShiftPlan(calcShiftLabel);
+    }
+
+    // =========================================================================
+    // CLAIM DESK FORM, WHATSAPP & EMAIL DISPATCH
+    // =========================================================================
+    function buildInquiryDetails() {
+      return {
+        name: document.getElementById('inline-name')?.value.trim() || 'Student',
+        phone: document.getElementById('inline-phone')?.value.trim() || 'Not provided',
+        email: 'ramrajvaishnav1989@gmail.com',
+        exam: document.getElementById('inline-exam')?.value || 'NEET-UG',
+        shift: document.getElementById('inline-shift-select')?.value || 'Full Day Shift (6 AM - 10 PM) — ₹800/mo',
+        date: document.getElementById('inline-date')?.value.trim() || 'Starting Soon',
+        note: 'Web inquiry from Raghav Library landing page'
+      };
+    }
+
+    function sendWhatsAppInquiryFromForm() {
+      const d = buildInquiryDetails();
+      const message =
+        `Hello Raghav Library Kota,\n` +
+        `I want to reserve/inquire about a study cabin:\n\n` +
+        `Name: ${d.name}\n` +
+        `Phone: ${d.phone}\n` +
+        `Target Exam: ${d.exam}\n` +
+        `Shift: ${d.shift}\n` +
+        `Cabin / Date: ${d.date}`;
+      const waUrl = `https://wa.me/916378006550?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function sendEmailInquiryFromForm() {
+      const d = buildInquiryDetails();
+      const subject = `Study Cabin Inquiry — ${d.name} (${d.shift})`;
+      const body =
+        `Hello Raghav Library Admissions Desk,\n\n` +
+        `I would like to reserve/inquire about a study cabin at Main Chauraha, Mahavir Nagar IIIrd, Kota:\n\n` +
+        `Scholar Name: ${d.name}\n` +
+        `Phone / WhatsApp: ${d.phone}\n` +
+        `Email: ${d.email}\n` +
+        `Target Exam: ${d.exam}\n` +
+        `Preferred Shift: ${d.shift}\n` +
+        `Cabin / Start Date: ${d.date}\n` +
+        `Special Note: ${d.note}\n\n` +
+        `Regards,\n${d.name}`;
+      window.location.href = `mailto:ramrajvaishnav1989@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function handleInlineClaimSubmit(e) {
+      e.preventDefault();
+      const d = buildInquiryDetails();
+      const form = document.getElementById('inline-claim-form');
+      const success = document.getElementById('inline-claim-success');
+      const summaryEl = document.getElementById('inline-claim-summary');
+      const postWaBtn = document.getElementById('post-submit-wa-btn');
+
+      if (summaryEl) {
+        summaryEl.textContent = `Thank you, ${d.name}! Your request for the "${d.shift}" (${d.exam}) at Raghav Library, Main Chauraha has been logged.`;
+      }
+      if (postWaBtn) {
+        const waMsg = `Hello Raghav Library Kota, my name is ${d.name} (${d.phone}). I just submitted a cabin reservation for ${d.shift} (${d.exam}) — ${d.date}.`;
+        postWaBtn.href = `https://wa.me/916378006550?text=${encodeURIComponent(waMsg)}`;
+      }
+      if (form) form.classList.add('hidden');
+      if (success) success.classList.remove('hidden');
+    }
+
+    function resetInlineClaimForm() {
+      const form = document.getElementById('inline-claim-form');
+      const success = document.getElementById('inline-claim-success');
+      if (form) {
+        form.reset();
+        form.classList.remove('hidden');
+      }
+      if (success) success.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // GSAP & SCROLLTRIGGER ANIMATIONS
+    // =========================================================================
+    window.addEventListener('load', () => {
+      if (typeof gsap === 'undefined') return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('.hero-reveal', {
+        y: 26,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+
+      gsap.to('#watermark-focus', {
+        x: 60,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: 'body',
+          start: 'top top',
+          end: '600px top',
+          scrub: true
+        }
+      });
+
+      gsap.utils.toArray('.section-header').forEach((header) => {
+        gsap.from(header, {
+          y: 24,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: header,
+            start: 'top 90%',
+            once: true
+          }
+        });
+      });
+
+      ScrollTrigger.refresh();
+    });
+
+    // =========================================================================
+    // HOSTINGER-STYLE "ASK AI" CHATBOT ENGINE (UPDATES LIVE 100-CABIN GRID)
+    // =========================================================================
+    function toggleAIChat(forceState) {
+      const win = document.getElementById('ai-chat-window');
+      if (!win) return;
+      if (typeof forceState === 'boolean') {
+        win.classList.toggle('hidden', !forceState);
+      } else {
+        win.classList.toggle('hidden');
+      }
+      if (!win.classList.contains('hidden')) {
+        setTimeout(() => document.getElementById('ai-chat-input')?.focus(), 100);
+      }
+    }
+
+    function appendAIChatMessage(role, htmlText) {
+      const box = document.getElementById('ai-chat-messages');
+      if (!box) return;
+      const wrap = document.createElement('div');
+      wrap.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'}`;
+      wrap.innerHTML = `<div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 leading-relaxed shadow-sm ${
+        role === 'user'
+          ? 'bg-obsidian text-white rounded-br-sm'
+          : 'bg-white text-obsidian border border-obsidian/10 rounded-bl-sm'
+      }">${htmlText}</div>`;
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function handleAIChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-chat-input');
+      const raw = (input?.value || '').trim();
+      if (!raw) return;
+      appendAIChatMessage('user', raw.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+      input.value = '';
+
+      const lower = raw.toLowerCase();
+
+      // 1. Detect Shift from message (default to currently selected shift)
+      let targetShift = libraryShifts.find(s => s.id === selectedShiftId) || libraryShifts[0];
+      if (lower.includes('morning') || lower.includes('6 am to 2 pm') || lower.includes('6am')) {
+        targetShift = libraryShifts.find(s => s.id === 'morning') || targetShift;
+      } else if (lower.includes('evening') || lower.includes('2 pm') || lower.includes('2pm')) {
+        targetShift = libraryShifts.find(s => s.id === 'evening') || targetShift;
+      } else if (lower.includes('full day') || lower.includes('fullday') || lower.includes('6 am to 10 pm')) {
+        targetShift = libraryShifts.find(s => s.id === 'fullday') || targetShift;
+      }
+
+      // 2. Extract Seat Number (e.g., "seat 60", "cabin #05", "#12")
+      const seatMatch = raw.match(/(?:seat|cabin|#)\s*0*(\d{1,3})/i);
+      const seatNum = seatMatch ? parseInt(seatMatch[1], 10) : null;
+
+      // 3. BOOK command
+      if ((lower.includes('book') || lower.includes('add') || lower.includes('assign')) && seatNum && seatNum >= 1 && seatNum <= TOTAL_LIBRARY_SEATS) {
+        const nameMatch = raw.match(/for\s+([a-zA-Z ]+?)(?:,|\.|morning|evening|full|jee|neet|upsc|rpsc|ca|$)/i);
+        const studentName = nameMatch ? nameMatch[1].trim() : 'New Scholar';
+        let exam = 'General Study';
+        if (lower.includes('neet')) exam = 'NEET-UG';
+        else if (lower.includes('jee')) exam = 'JEE Main / Adv';
+        else if (lower.includes('upsc')) exam = 'UPSC';
+        else if (lower.includes('rpsc') || lower.includes('ras')) exam = 'RPSC RAS';
+        else if (lower.includes('ca')) exam = 'CA Inter';
+
+        // Remove if seat already existed in this shift, then add updated student
+        targetShift.students = targetShift.students.filter(st => st.seat !== seatNum);
+        targetShift.students.push({
+          id: `AI-${String(seatNum).padStart(3, '0')}`,
+          name: studentName,
+          exam,
+          seat: seatNum
+        });
+
+        selectLiveShift(targetShift.id);
+        appendAIChatMessage(
+          'assistant',
+          `✅ <strong>Seat #${String(seatNum).padStart(3, '0')}</strong> booked for <strong>${studentName}</strong> (${exam}) in <strong>${targetShift.name}</strong>! The Live 100-Cabin Grid is now updated.`
+        );
+        return;
+      }
+
+      // 4. CHECKOUT / FREE command
+      if ((lower.includes('checkout') || lower.includes('check out') || lower.includes('free') || lower.includes('remove') || lower.includes('vacate')) && seatNum && seatNum >= 1 && seatNum <= TOTAL_LIBRARY_SEATS) {
+        const before = targetShift.students.length;
+        targetShift.students = targetShift.students.filter(st => st.seat !== seatNum);
+        selectLiveShift(targetShift.id);
+        if (targetShift.students.length < before) {
+          appendAIChatMessage(
+            'assistant',
+            `🟢 <strong>Seat #${String(seatNum).padStart(3, '0')}</strong> has been checked out from <strong>${targetShift.name}</strong> and is now <strong>Vacant</strong>!`
+          );
+        } else {
+          appendAIChatMessage(
+            'assistant',
+            `Seat #${String(seatNum).padStart(3, '0')} is already vacant in ${targetShift.name}.`
+          );
+        }
+        return;
+      }
+
+      // 5. Status / Vacant Seats Inquiry
+      if (lower.includes('vacant') || lower.includes('available') || lower.includes('free') || lower.includes('how many')) {
+        const summary = libraryShifts
+          .map(s => `• <strong>${s.name}</strong>: ${TOTAL_LIBRARY_SEATS - s.students.length} vacant / ${s.students.length} occupied`)
+          .join('<br />');
+        appendAIChatMessage('assistant', `Here is the live seat availability (100 total cabins):<br />${summary}`);
+        return;
+      }
+
+      // 6. Fees / Timings Inquiry
+      if (lower.includes('fee') || lower.includes('price') || lower.includes('timing') || lower.includes('time') || lower.includes('shift')) {
+        appendAIChatMessage(
+          'assistant',
+          `<strong>Official Shifts &amp; Fees:</strong><br />• Full Day (6 AM – 10 PM): <strong>₹800/mo</strong><br />• Morning (6 AM – 2 PM): <strong>₹500/mo</strong><br />• Evening (2 PM – 10 PM): <strong>₹500/mo</strong>`
+        );
+        return;
+      }
+
+      // Default helpful reply
+      appendAIChatMessage(
+        'assistant',
+        `I can update the live seat grid right here! Try:<br />• <em>"Book Seat 60 for Rahul Sharma, Morning Shift, NEET"</em><br />• <em>"Checkout Seat 01"</em><br />• <em>"How many seats are vacant?"</em>`
+      );
+    }
+  </script>
+</body>
+</html>
